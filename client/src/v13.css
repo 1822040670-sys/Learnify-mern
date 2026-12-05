@@ -1,0 +1,37 @@
+/* ============ v13: HOÀN THIỆN CHI TIẾT GIAO DIỆN ============ */
+/* Tiêu đề xuống dòng cân đối, đoạn văn không bị chừa chữ mồ côi */
+h1,h2,h3,h4{text-wrap:balance}
+p,li,small{text-wrap:pretty}
+
+/* Số liệu: dùng phông tiêu đề, chữ số đều nhau để không bị nhảy khi cập nhật */
+.stat-card b,.ck-dial,.ck-colon,.clock-chip{font-variant-numeric:tabular-nums}
+.stat-card b{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em}
+
+/* Bôi đen văn bản theo màu thương hiệu */
+::selection{background:color-mix(in srgb,var(--blue) 24%,transparent);color:inherit}
+
+/* Thanh cuộn mảnh, hợp cả chế độ sáng và tối */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 45%,transparent) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 40%,transparent);border-radius:99px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--muted) 65%,transparent);background-clip:content-box}
+
+/* Viền focus rõ cho người dùng bàn phím (độ ưu tiên thấp, không đè style cũ) */
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Nhấn nút có cảm giác "chạm" */
+.primary:active,.secondary:active{transform:translateY(1px) scale(.99)}
+.primary,.secondary{transition:transform .12s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+
+/* Chữ mịn hơn trên màn hình độ phân giải cao */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ===== v15: tiêu đề trang Tổng quan ===== */
+.greet-name{background:linear-gradient(100deg,var(--blue),#39b99a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wave{display:inline-block;transform-origin:70% 75%;animation:waveHand 1.8s ease-in-out .35s 1 both}
+@keyframes waveHand{0%{transform:rotate(0)}12%{transform:rotate(16deg)}24%{transform:rotate(-10deg)}36%{transform:rotate(16deg)}48%{transform:rotate(-8deg)}60%{transform:rotate(12deg)}75%,100%{transform:rotate(0)}}
